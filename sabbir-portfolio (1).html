@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabbir Hosen — Senior Network Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0d1117;
+    --surface2: #131920;
+    --border: rgba(255,255,255,0.07);
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --text: #e8edf2;
+    --muted: #6b7a8d;
+    --heading: #ffffff;
+    --glow: rgba(0, 212, 255, 0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; color: var(--heading); line-height: 1.2; }
+
+  /* DISPLAY HEADING — hero h1 */
+  .hero h1 {
+    font-family: 'Bebas Neue', 'Outfit', sans-serif !important;
+    font-size: clamp(3.2rem, 7vw, 6rem) !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.0 !important;
+    text-transform: uppercase !important;
+  }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.9rem, 3vw, 2.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    margin-top: 0.45rem;
+    height: 3px;
+    width: 2.5rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  /* CARD headings */
+  .expertise-card h3,
+  .service-card h3,
+  .cert-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    font-size: 1rem;
+  }
+
+  /* TIMELINE headings */
+  .timeline-item h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.25rem;
+  }
+
+  /* MONOSPACE accent labels */
+  .section-label {
+    font-family: 'Space Mono', monospace !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* PROJECT headings */
+  .project-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.1rem;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--heading);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent); color: #000; padding: 0.5rem 1.2rem;
+    border-radius: 6px; font-weight: 600; font-size: 0.85rem;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 5% 4rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,212,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(124,58,237,0.07) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.25);
+    color: var(--accent); padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', 'Outfit', sans-serif;
+    font-size: clamp(3.2rem, 7vw, 6.2rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    max-width: 900px;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--accent), #7c3aed);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); max-width: 560px;
+    margin-bottom: 2.5rem; font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent); color: #000;
+    padding: 0.8rem 2rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.2s;
+    box-shadow: 0 0 30px rgba(0,212,255,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,212,255,0.5); }
+
+  .btn-secondary {
+    background: transparent; color: var(--text);
+    padding: 0.8rem 2rem; border-radius: 8px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+    max-width: 500px;
+  }
+  .stat-num { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; color: var(--heading); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* SECTIONS */
+  section { padding: 6rem 5%; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-sub { color: var(--muted); max-width: 520px; margin-bottom: 3.5rem; }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1.2rem; line-height: 1.8; }
+  .about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .about-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .about-highlight { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .tag {
+    background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2);
+    color: var(--accent); padding: 0.3rem 0.8rem; border-radius: 6px;
+    font-size: 0.8rem; font-weight: 500;
+  }
+
+  /* EXPERTISE */
+  .expertise-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;
+  }
+  .expertise-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.8rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .expertise-card:hover {
+    border-color: rgba(0,212,255,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,212,255,0.1);
+  }
+  .expertise-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(0,212,255,0.1); display: flex; align-items: center;
+    justify-content: center; font-size: 1.3rem; margin-bottom: 1.2rem;
+  }
+  .expertise-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .expertise-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; gap: 1.5rem; }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 1.5rem; align-items: start;
+    transition: all 0.3s;
+  }
+  .project-card:hover { border-color: rgba(0,212,255,0.25); }
+  .project-num {
+    font-family: 'Bebas Neue', 'Outfit', sans-serif; font-size: 4.5rem; font-weight: 400;
+    color: rgba(255,255,255,0.05); line-height: 1; letter-spacing: 0.05em;
+    align-self: center;
+  }
+  .project-label {
+    font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--accent3); margin-bottom: 0.5rem;
+  }
+  .project-card h3 { font-size: 1.15rem; margin-bottom: 0.8rem; }
+  .project-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1rem; }
+  .project-field label {
+    display: block; font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.3rem;
+  }
+  .project-field p { font-size: 0.875rem; color: var(--text); }
+  .tools-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tool-tag {
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--muted); padding: 0.25rem 0.6rem; border-radius: 4px;
+    font-size: 0.75rem;
+  }
+
+  /* TOOLS */
+  .tools-section { background: var(--surface); }
+  .tools-category { margin-bottom: 2.5rem; }
+  .tools-category h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 1rem; }
+  .tools-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .tool-pill {
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 0.5rem 1.2rem; border-radius: 8px;
+    font-size: 0.875rem; color: var(--text); font-weight: 500;
+    transition: all 0.2s;
+  }
+  .tool-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 1px; background: linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-dot {
+    position: absolute; left: -2.37rem; top: 4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 12px var(--accent);
+  }
+  .timeline-period {
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent); margin-bottom: 0.4rem;
+  }
+  .timeline-item h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+  .timeline-company { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .timeline-item ul { list-style: none; }
+  .timeline-item ul li {
+    color: var(--muted); font-size: 0.9rem; padding: 0.3rem 0;
+    padding-left: 1rem; position: relative;
+  }
+  .timeline-item ul li::before {
+    content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem;
+  }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+  .cert-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.8rem; text-align: center;
+    transition: all 0.3s;
+  }
+  .cert-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-3px); }
+  .cert-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .cert-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+  .cert-card p { font-size: 0.85rem; color: var(--muted); }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .service-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 2rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-card:hover { border-color: rgba(0,212,255,0.2); }
+  .service-price {
+    font-family: 'Outfit', sans-serif; font-size: 0.8rem; color: var(--accent3);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.8rem;
+  }
+  .service-card h3 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+  .service-card p { font-size: 0.875rem; color: var(--muted); }
+
+  /* VISION */
+  .vision-section {
+    background: linear-gradient(135deg, rgba(0,212,255,0.04), rgba(124,58,237,0.06));
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .vision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .vision-list { list-style: none; margin-top: 1.5rem; }
+  .vision-list li {
+    padding: 0.7rem 0; border-bottom: 1px solid var(--border);
+    color: var(--text); display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.95rem;
+  }
+  .vision-list li span { color: var(--accent); font-size: 0.8rem; }
+  .vision-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .vision-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at top right, rgba(0,212,255,0.08), transparent 60%);
+    pointer-events: none;
+  }
+  .vision-card-title {
+    font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--accent), #7c3aed);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .vision-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+  .vision-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .vision-tag {
+    background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.25);
+    color: #a78bfa; padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.8rem;
+  }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px;
+    text-decoration: none; color: var(--text);
+    transition: all 0.2s;
+  }
+  .contact-item:hover { border-color: var(--accent); }
+  .contact-item-icon { font-size: 1.2rem; }
+  .contact-item-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.1rem; }
+  .contact-item-value { font-size: 0.9rem; font-weight: 500; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.8rem; color: var(--muted); }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 0.75rem 1rem; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; border: none; padding: 0.85rem 2rem;
+    border-radius: 8px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-submit:hover { opacity: 0.88; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1rem; }
+  .footer-logo span { color: var(--accent); }
+  footer p { font-size: 0.85rem; color: var(--muted); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 0; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .about-grid, .vision-grid, .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SH<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#vision">Vision</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Open to Opportunities
+    </div>
+    <h1>Designing <span class="highlight">Scalable ISP Networks</span> & Intelligent Monitoring Systems</h1>
+    <p class="hero-sub">4+ years of experience building, managing, and optimizing ISP infrastructures using MikroTik, Cisco, Juniper &amp; modern monitoring tools.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Contact Me →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Devices Deployed</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <span class="section-label">About Me</span>
+        <h2 class="section-title">Network Engineer with an ISP-first mindset</h2>
+        <p>I'm Sabbir Hosen, a Senior Network Engineer based in Dhaka, Bangladesh, with a passion for building robust, scalable network infrastructure for ISPs and enterprises.</p>
+        <p>My journey started with hands-on support engineering at Gazipur Network System, where I developed a deep understanding of real-world network challenges — from OLT configurations to last-mile troubleshooting.</p>
+        <p>At RDP Network, I evolved into a senior role managing complex multi-vendor environments, overseeing BGP peering, OSPF routing, and deploying full-stack monitoring systems that keep networks running 24/7.</p>
+        <p>I don't just configure equipment — I architect solutions that scale, perform, and self-heal.</p>
+        <div class="about-highlight">
+          <span class="tag">ISP Infrastructure</span>
+          <span class="tag">BGP / OSPF</span>
+          <span class="tag">MikroTik Expert</span>
+          <span class="tag">NOC Operations</span>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3 style="margin-bottom:1.2rem;">Quick Facts</h3>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;justify-content:space-between;padding-bottom:0.8rem;border-bottom:1px solid var(--border);">
+            <span style="color:var(--muted);font-size:0.875rem;">Location</span>
+            <span style="font-size:0.875rem;font-weight:500;">Dhaka, Bangladesh</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-bottom:0.8rem;border-bottom:1px solid var(--border);">
+            <span style="color:var(--muted);font-size:0.875rem;">Current Role</span>
+            <span style="font-size:0.875rem;font-weight:500;">Sr. Network Engineer</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-bottom:0.8rem;border-bottom:1px solid var(--border);">
+            <span style="color:var(--muted);font-size:0.875rem;">Education</span>
+            <span style="font-size:0.875rem;font-weight:500;">B.Sc., Southeast University</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-bottom:0.8rem;border-bottom:1px solid var(--border);">
+            <span style="color:var(--muted);font-size:0.875rem;">Certifications</span>
+            <span style="font-size:0.875rem;font-weight:500;">CCNA · MTCNA</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:var(--muted);font-size:0.875rem;">Availability</span>
+            <span style="font-size:0.875rem;font-weight:500;color:var(--accent3);">● Open to Work</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise" style="background:var(--surface);">
+  <div class="container">
+    <span class="section-label">Core Expertise</span>
+    <h2 class="section-title">What I Do Best</h2>
+    <p class="section-sub">Deep technical capabilities built through real-world deployments across ISP and enterprise environments.</p>
+    <div class="expertise-grid fade-in">
+      <div class="expertise-card">
+        <div class="expertise-icon">🏗️</div>
+        <h3>ISP Network Design & Deployment</h3>
+        <p>End-to-end ISP infrastructure design — from core routing to last-mile distribution, built for high availability and scale.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">🔀</div>
+        <h3>Routing Protocols (BGP & OSPF)</h3>
+        <p>Full BGP peering management, OSPF area design, route redistribution, and traffic engineering for ISP environments.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">⚡</div>
+        <h3>MikroTik Advanced Configuration</h3>
+        <p>RouterOS expert — PCQ, queue trees, hotspot, PPPoE, MPLS, Netwatch, API scripting, and CHR deployments.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">📊</div>
+        <h3>Network Monitoring Systems</h3>
+        <p>Deploy and manage Zabbix, LibreNMS, MRTG, Cacti, and DUDE for real-time visibility, alerting, and SNMP dashboards.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">🌐</div>
+        <h3>FTTx & OLT Management</h3>
+        <p>OLT provisioning, ONT registration, GPON/EPON configuration, and troubleshooting for fiber broadband networks.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">🔒</div>
+        <h3>VPN & Network Security</h3>
+        <p>IPSec, L2TP, SSTP VPN tunneling, Fortinet basics, access control, and network segmentation strategies.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">🛠️</div>
+        <h3>Troubleshooting & Optimization</h3>
+        <p>Root cause analysis, bandwidth optimization, loop prevention, latency diagnosis across multi-vendor environments.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">🖥️</div>
+        <h3>Server & Linux Administration</h3>
+        <p>Linux server management, Windows Server, RADIUS setup, and IT administration for network-dependent services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <span class="section-label">Case Studies</span>
+    <h2 class="section-title">Projects & Deployments</h2>
+    <p class="section-sub">Real-world infrastructure challenges solved with precision engineering and practical tooling.</p>
+    <div class="projects-grid fade-in">
+
+      <div class="project-card">
+        <div>
+          <div class="project-label">Infrastructure</div>
+          <h3>Mass MikroTik Rollout for ISP Client Network</h3>
+          <div class="project-row">
+            <div class="project-field">
+              <label>Problem</label>
+              <p>An ISP needed to scale from 500 to 2000+ subscribers with consistent QoS and centralized management.</p>
+            </div>
+            <div class="project-field">
+              <label>Solution</label>
+              <p>Deployed 50+ MikroTik routers with PCQ queue trees, PPPoE authentication, and centralized Dude monitoring.</p>
+            </div>
+          </div>
+          <div class="tools-list">
+            <span class="tool-tag">MikroTik CHR</span>
+            <span class="tool-tag">PPPoE</span>
+            <span class="tool-tag">PCQ</span>
+            <span class="tool-tag">DUDE</span>
+            <span class="tool-tag">OSPF</span>
+          </div>
+        </div>
+        <div class="project-num">01</div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-label">Monitoring</div>
+          <h3>Unified NOC Monitoring with Zabbix + LibreNMS</h3>
+          <div class="project-row">
+            <div class="project-field">
+              <label>Problem</label>
+              <p>Outages went undetected for hours due to no real-time monitoring. SLA breaches were frequent.</p>
+            </div>
+            <div class="project-field">
+              <label>Solution</label>
+              <p>Designed a dual-platform system: LibreNMS for discovery and graphs, Zabbix for alerting and SLA tracking.</p>
+            </div>
+          </div>
+          <div class="tools-list">
+            <span class="tool-tag">LibreNMS</span>
+            <span class="tool-tag">Zabbix</span>
+            <span class="tool-tag">SNMP</span>
+            <span class="tool-tag">MRTG</span>
+            <span class="tool-tag">Linux</span>
+          </div>
+        </div>
+        <div class="project-num">02</div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-label">Routing</div>
+          <h3>BGP Route Optimization for Upstream ISP Connectivity</h3>
+          <div class="project-row">
+            <div class="project-field">
+              <label>Problem</label>
+              <p>Suboptimal BGP routing caused latency spikes and inefficient bandwidth usage across multiple upstream providers.</p>
+            </div>
+            <div class="project-field">
+              <label>Solution</label>
+              <p>Implemented BGP communities, route filtering, local preference tuning, and traffic engineering policies.</p>
+            </div>
+          </div>
+          <div class="tools-list">
+            <span class="tool-tag">BGP</span>
+            <span class="tool-tag">Cisco IOS</span>
+            <span class="tool-tag">Juniper JunOS</span>
+            <span class="tool-tag">Route Policy</span>
+          </div>
+        </div>
+        <div class="project-num">03</div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-label">Core Routing</div>
+          <h3>Cisco ASR920 & Juniper MX204 Core Network Setup</h3>
+          <div class="project-row">
+            <div class="project-field">
+              <label>Problem</label>
+              <p>Legacy core routing equipment needed replacement to support 10G+ backbone and modern MPLS services.</p>
+            </div>
+            <div class="project-field">
+              <label>Solution</label>
+              <p>Configured ASR920 and MX204 with OSPF backbone, BGP redistribution, and VLAN-based service segregation.</p>
+            </div>
+          </div>
+          <div class="tools-list">
+            <span class="tool-tag">Cisco ASR920</span>
+            <span class="tool-tag">Juniper MX204</span>
+            <span class="tool-tag">OSPF</span>
+            <span class="tool-tag">VLAN</span>
+            <span class="tool-tag">MPLS</span>
+          </div>
+        </div>
+        <div class="project-num">04</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section">
+  <div class="container fade-in">
+    <span class="section-label">Tech Stack</span>
+    <h2 class="section-title">Tools & Technologies</h2>
+    <p class="section-sub">Multi-vendor expertise across routing, monitoring, security, and server platforms.</p>
+
+    <div class="tools-category">
+      <h3>Network Hardware</h3>
+      <div class="tools-row">
+        <span class="tool-pill">MikroTik</span>
+        <span class="tool-pill">Cisco</span>
+        <span class="tool-pill">Juniper</span>
+        <span class="tool-pill">Huawei</span>
+        <span class="tool-pill">BDCOM</span>
+        <span class="tool-pill">Arista</span>
+      </div>
+    </div>
+
+    <div class="tools-category">
+      <h3>Monitoring & NMS</h3>
+      <div class="tools-row">
+        <span class="tool-pill">Zabbix</span>
+        <span class="tool-pill">LibreNMS</span>
+        <span class="tool-pill">Cacti</span>
+        <span class="tool-pill">MRTG</span>
+        <span class="tool-pill">DUDE</span>
+      </div>
+    </div>
+
+    <div class="tools-category">
+      <h3>Systems & Security</h3>
+      <div class="tools-row">
+        <span class="tool-pill">Linux</span>
+        <span class="tool-pill">Windows Server</span>
+        <span class="tool-pill">Fortinet</span>
+        <span class="tool-pill">RADIUS</span>
+        <span class="tool-pill">CCTV / NVR</span>
+      </div>
+    </div>
+
+    <div class="tools-category">
+      <h3>Protocols</h3>
+      <div class="tools-row">
+        <span class="tool-pill">BGP</span>
+        <span class="tool-pill">OSPF</span>
+        <span class="tool-pill">MPLS</span>
+        <span class="tool-pill">VLAN / 802.1Q</span>
+        <span class="tool-pill">GPON / EPON</span>
+        <span class="tool-pill">PPPoE</span>
+        <span class="tool-pill">IPSec VPN</span>
+        <span class="tool-pill">SNMP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container fade-in">
+    <span class="section-label">Work History</span>
+    <h2 class="section-title">Experience Timeline</h2>
+    <p class="section-sub">A progression from frontline support to senior infrastructure engineering.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Jul 2023 — Nov 2025</div>
+        <h3>Senior Network Engineer</h3>
+        <div class="timeline-company">RDP Network · Full-time · Uttara, Dhaka</div>
+        <ul>
+          <li>Network operation monitoring using LibreNMS, MRTG, and DUDE across 100+ nodes</li>
+          <li>Configured and troubleshot Cisco, MikroTik, and Juniper L3 devices plus multi-vendor L2 switches</li>
+          <li>Set up OSPF, BGP, Static routes, VPN tunneling, and DVR/NVR systems</li>
+          <li>Supervised upstream service management and downstream client support</li>
+          <li>Led junior engineers and performed NOC shift escalations</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent2);box-shadow:0 0 12px var(--accent2);"></div>
+        <div class="timeline-period" style="color:var(--accent2);">Sep 2020 — Jun 2023</div>
+        <h3>Support Engineer</h3>
+        <div class="timeline-company">Gazipur Network System · Full-time · Chandra, Gazipur</div>
+        <ul>
+          <li>Frontline network monitoring and real-time incident response</li>
+          <li>OLT configuration and Layer 2 switch deployment for broadband subscribers</li>
+          <li>Remote and on-site client support for network troubleshooting</li>
+          <li>Handled ERP operations and system ticket management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section style="background:var(--surface);">
+  <div class="container fade-in">
+    <span class="section-label">Credentials</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <h3>CCNA</h3>
+        <p>Cisco Certified Network Associate</p>
+        <p style="color:var(--accent);font-size:0.8rem;margin-top:0.5rem;">Cisco · AIUB (Offline)</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎯</div>
+        <h3>MTCNA</h3>
+        <p>MikroTik Certified Network Associate</p>
+        <p style="color:var(--accent);font-size:0.8rem;margin-top:0.5rem;">MikroTik Official</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📜</div>
+        <h3>JNCIA</h3>
+        <p>Juniper Networks Certified Associate</p>
+        <p style="color:var(--accent);font-size:0.8rem;margin-top:0.5rem;">Juniper Networks</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🖧</div>
+        <h3>Diploma – Network Sysadmin</h3>
+        <p>Diploma in Network System Administrator</p>
+        <p style="color:var(--accent);font-size:0.8rem;margin-top:0.5rem;">IsDB-BISEW IT Scholarship</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container fade-in">
+    <span class="section-label">Services</span>
+    <h2 class="section-title">How I Can Help You</h2>
+    <p class="section-sub">Specialized network engineering services for ISPs, enterprises, and startups — delivered with precision.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-price">High Value</div>
+        <h3>ISP Network Setup & Optimization</h3>
+        <p>Full ISP infrastructure design, hardware selection, and deployment — from core to last mile. Includes routing, VLAN design, and QoS tuning.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-price">Monitoring</div>
+        <h3>Network Monitoring System Deployment</h3>
+        <p>Deploy and configure Zabbix, LibreNMS, or Cacti for your network. Full SNMP polling, alerting, dashboards, and SLA reporting.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-price">Performance</div>
+        <h3>Troubleshooting & Optimization</h3>
+        <p>Root cause analysis for outages, BGP route optimization, bandwidth shaping, and latency resolution across multi-vendor environments.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-price">Support</div>
+        <h3>Remote Network Support</h3>
+        <p>On-demand remote support for network incidents, configuration changes, and emergency troubleshooting. Fast response SLA available.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-price">Consulting</div>
+        <h3>Consulting for ISP Startups</h3>
+        <p>Strategic guidance for new ISPs — technology stack selection, vendor negotiation advice, architecture planning, and team training.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-price">Security</div>
+        <h3>VPN & Network Security</h3>
+        <p>Design and implement VPN tunnels, access control policies, firewall rules, and basic Fortinet configurations for enterprise clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision" class="vision-section">
+  <div class="container fade-in">
+    <div class="vision-grid">
+      <div>
+        <span class="section-label">Future Vision</span>
+        <h2 class="section-title">Building ISP Automation & SaaS Intelligence</h2>
+        <p style="color:var(--muted);margin-bottom:1rem;">Network engineering is evolving. My focus is shifting toward automation, intelligent monitoring, and building the tools ISPs actually need — but don't yet have.</p>
+        <ul class="vision-list">
+          <li><span>▸</span> MikroTik API scripting & automation</li>
+          <li><span>▸</span> RADIUS-based subscriber management</li>
+          <li><span>▸</span> AI-powered anomaly detection for NOC</li>
+          <li><span>▸</span> Automated provisioning & zero-touch deployment</li>
+          <li><span>▸</span> ISP billing & bandwidth management SaaS</li>
+          <li><span>▸</span> Network-as-Code infrastructure management</li>
+        </ul>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-title">ISP SaaS Platform Concept</div>
+        <p>I'm actively researching and prototyping a platform that combines MikroTik API automation, RADIUS user management, and AI-based traffic analysis into a single dashboard — purpose-built for Bangladeshi ISPs and South Asian broadband operators.</p>
+        <p style="margin-top:0.8rem;">The goal: reduce NOC manual work by 70%, enable real-time QoS automation, and give ISP owners business intelligence alongside network data.</p>
+        <div class="vision-tags">
+          <span class="vision-tag">MikroTik API</span>
+          <span class="vision-tag">RADIUS / FreeRADIUS</span>
+          <span class="vision-tag">Python Automation</span>
+          <span class="vision-tag">AI Monitoring</span>
+          <span class="vision-tag">SaaS Architecture</span>
+          <span class="vision-tag">Network Automation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container fade-in">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title">Let's Build Something</h2>
+    <p class="section-sub">Available for full-time roles, consulting projects, and ISP infrastructure partnerships.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <a href="mailto:me1.sabbir@gmail.com" class="contact-item">
+          <span class="contact-item-icon">✉️</span>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">me1.sabbir@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+8801880281177" class="contact-item">
+          <span class="contact-item-icon">📞</span>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value">+880 1880 281177</div>
+          </div>
+        </a>
+        <a href="http://www.linkedin.com/in/sabbir-hosen-3a59a3209" target="_blank" class="contact-item">
+          <span class="contact-item-icon">💼</span>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-value">sabbir-hosen-3a59a3209</div>
+          </div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-value">Dhaka, Bangladesh</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Smith" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@company.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="ISP Infrastructure Consulting">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me about your network infrastructure needs..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Sabbir Hosen<span>.</span></div>
+  <p>Senior Network Engineer · ISP Infrastructure Specialist · Dhaka, Bangladesh</p>
+  <p style="font-size:0.8rem;color:var(--muted);">© 2025 Sabbir Hosen. All rights reserved.</p>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = 'var(--accent3)';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
